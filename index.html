@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автоматизація бізнес-процесів за допомогою штучного інтелекту</title>
+  <meta name="description" content="AI-рішення під ключ для малого та середнього бізнесу.">
+  <style>
+    :root {
+      --background: #0B0B0F;
+      --surface: #111118;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255,255,255,0.7);
+      --accent: #C8A96A;
+      --line: rgba(255,255,255,0.14);
+      --soft-line: rgba(200,169,106,0.34);
+      --max-width: 1200px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-7: 56px;
+      --space-8: 64px;
+      --space-10: 80px;
+      --space-12: 96px;
+      --space-14: 112px;
+      --space-16: 128px;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text-primary);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+      padding: var(--space-8) 0;
+      background: url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2400&q=85") center / cover;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(11,11,15,0.78);
+      z-index: -1;
+    }
+
+    .hero__content {
+      width: min(880px, 100%);
+      padding-top: var(--space-5);
+    }
+
+    .eyeline {
+      width: 96px;
+      height: 1px;
+      margin-bottom: var(--space-5);
+      background: var(--accent);
+      transform-origin: left;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(54px, 8.4vw, 112px);
+      line-height: 0.94;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1.02;
+    }
+
+    h3 {
+      color: var(--text-primary);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .subheadline {
+      margin-top: var(--space-4);
+      color: var(--accent);
+      font-size: clamp(20px, 2.3vw, 30px);
+      line-height: 1.35;
+    }
+
+    .description {
+      max-width: 740px;
+      margin-top: var(--space-3);
+      color: var(--text-secondary);
+      font-size: clamp(16px, 1.45vw, 19px);
+    }
+
+    .hero__actions,
+    .cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      transition: transform 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .button:hover {
+      transform: scale(1.02);
+    }
+
+    .button--primary {
+      background: var(--accent);
+      color: #0B0B0F;
+    }
+
+    .button--secondary {
+      border-color: rgba(255,255,255,0.32);
+      color: rgba(255,255,255,0.82);
+    }
+
+    .button--secondary:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    section {
+      padding: var(--space-8) 0;
+    }
+
+    main > section:first-child {
+      padding-top: var(--space-6);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .section-kicker {
+      position: sticky;
+      top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--soft-line);
+    }
+
+    .section-kicker span {
+      display: block;
+      max-width: 560px;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.5vw, 58px);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .text-stack {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .text-stack p,
+    .statement p,
+    .about__text p {
+      color: var(--text-secondary);
+      font-size: clamp(17px, 1.6vw, 22px);
+      line-height: 1.72;
+    }
+
+    .efficiency {
+      background: var(--surface);
+    }
+
+    .signal-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .signal-list li {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: var(--space-2);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--line);
+      color: rgba(255,255,255,0.82);
+      font-size: clamp(17px, 1.6vw, 21px);
+      line-height: 1.45;
+    }
+
+    .signal-list li::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      margin-top: 16px;
+      background: var(--accent);
+    }
+
+    .statement {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.52fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+    }
+
+    .result {
+      margin-top: var(--space-5);
+    }
+
+    .result.section-grid {
+      grid-template-columns: minmax(180px, 0.44fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+    }
+
+    .result h3 {
+      margin-bottom: 0;
+      color: var(--accent);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+    }
+
+    .automation-fields {
+      padding-bottom: var(--space-8);
+    }
+
+    .fields {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .field-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+      align-items: center;
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--line);
+      color: var(--text-primary);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5.2vw, 70px);
+      line-height: 1.05;
+    }
+
+    .field-line span:nth-child(2n) {
+      color: var(--accent);
+      font-size: 0.72em;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+      counter-reset: step;
+    }
+
+    .timeline__item {
+      position: relative;
+      min-height: 190px;
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--line);
+      counter-increment: step;
+    }
+
+    .timeline__item::before {
+      content: "0" counter(step);
+      position: absolute;
+      top: -15px;
+      left: 0;
+      padding-right: var(--space-2);
+      background: var(--background);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+    }
+
+    .timeline__item h3 {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 3.6vw, 48px);
+      line-height: 1.05;
+    }
+
+    .business-result {
+      background: var(--surface);
+      padding-top: var(--space-5);
+    }
+
+    .about {
+      padding-top: var(--space-8);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(320px, 0.74fr);
+      gap: clamp(40px, 7vw, 96px);
+      align-items: center;
+    }
+
+    .about__image {
+      position: relative;
+    }
+
+    .about__image::before {
+      content: "";
+      position: absolute;
+      inset: -24px 24px 24px -24px;
+      border: 1px solid var(--soft-line);
+      z-index: -1;
+    }
+
+    .about__image img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      filter: saturate(0.82) contrast(1.06);
+    }
+
+    .about__text {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .about__text h2 {
+      margin-bottom: var(--space-2);
+    }
+
+    .final-cta {
+      min-height: 64svh;
+      display: flex;
+      align-items: center;
+      background: var(--background);
+      text-align: left;
+    }
+
+    .cta__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(220px, 0.42fr);
+      gap: var(--space-6);
+      align-items: end;
+      border-top: 1px solid var(--soft-line);
+      padding-top: var(--space-8);
+    }
+
+    .cta__copy {
+      max-width: 860px;
+    }
+
+    .cta__copy h2 {
+      max-width: 760px;
+    }
+
+    .cta__copy p {
+      max-width: 760px;
+      margin-top: var(--space-3);
+      color: var(--text-secondary);
+      font-size: clamp(17px, 1.55vw, 21px);
+      line-height: 1.72;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 760ms ease, transform 760ms ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      section {
+        padding: var(--space-7, 56px) 0;
+      }
+
+      main > section:first-child {
+        padding-top: var(--space-5);
+      }
+
+      .hero {
+        align-items: flex-end;
+        padding-bottom: var(--space-10);
+      }
+
+      .section-grid,
+      .statement,
+      .about__grid,
+      .cta__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .section-kicker {
+        position: static;
+      }
+
+      .section-kicker span {
+        font-size: clamp(34px, 8vw, 52px);
+      }
+
+      .timeline {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .business-result {
+        background: var(--surface);
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        font-size: 16px;
+      }
+
+      .container {
+        width: min(calc(100% - 24px), var(--max-width));
+      }
+
+      .hero {
+        min-height: 100svh;
+        background: url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85") center / cover;
+      }
+
+      h1 {
+        font-size: clamp(48px, 14vw, 72px);
+      }
+
+      .hero__actions,
+      .cta__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .signal-list li {
+        grid-template-columns: 32px minmax(0, 1fr);
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+      }
+
+      .timeline__item {
+        min-height: auto;
+      }
+
+      .about__image::before {
+        inset: -16px 16px 16px -16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero" id="top">
+      <div class="container">
+        <div class="hero__content">
+          <div class="eyeline reveal"></div>
+          <h1 class="reveal" style="--delay: 80ms;">Автоматизація бізнес-процесів за допомогою штучного інтелекту</h1>
+          <p class="subheadline reveal" style="--delay: 160ms;">AI-рішення під ключ для малого та середнього бізнесу.</p>
+          <p class="description reveal" style="--delay: 240ms;">Створюю системи, які обробляють заявки, підтримують комунікацію з клієнтами, доводять клієнтів до покупки, вибудовують CRM і клієнтський сервіс, автоматизують рутинні процеси та підсилюють ефективність і прибутковість бізнесу.</p>
+          <div class="hero__actions reveal" style="--delay: 320ms;">
+            <a class="button button--primary" href="https://t.me/Svitlana_Komissarova">Записатися на стратегічну сесію</a>
+            <a class="button button--secondary" href="#for-whom">Дізнатися більше</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="for-whom">
+        <div class="container section-grid">
+          <div class="section-kicker reveal">
+            <span>ДЛЯ КОГО ЦЕ РІШЕННЯ</span>
+          </div>
+          <div class="text-stack">
+            <p class="reveal">Для власників бізнесу, експертів, агентств та сервісних компаній, салонів, медичних центрів і юридичних компаній, які вже мають потік клієнтів, але втрачають їх через неструктуровані процеси або високе операційне навантаження.</p>
+            <p class="reveal">Якщо частина заявок губиться, комунікація займає занадто багато часу, а багато процесів досі виконуються вручну — автоматизація дозволяє систематизувати роботу без постійного збільшення команди та залучення додаткового персоналу.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="efficiency">
+        <div class="container section-grid">
+          <div class="section-kicker reveal">
+            <span>ОЗНАКИ ВТРАТИ ЕФЕКТИВНОСТІ</span>
+          </div>
+          <ul class="signal-list">
+            <li class="reveal">заявки надходять із різних каналів</li>
+            <li class="reveal">менеджери витрачають багато часу на повторювані дії</li>
+            <li class="reveal">клієнти не отримують швидких відповідей і частина не доходить до покупки</li>
+            <li class="reveal">частина лідів втрачається через відсутність системи</li>
+            <li class="reveal">керівництво контролює надто багато операцій</li>
+            <li class="reveal">масштабування збільшує навантаження замість прибутку</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="statement">
+            <div class="section-kicker reveal">
+              <span>ЩО ЗМІНЮЄ АВТОМАТИЗАЦІЯ</span>
+            </div>
+            <div class="text-stack">
+              <p class="reveal">Автоматизація — це система, яка один раз проєктується і далі працює без ручного втручання.</p>
+              <p class="reveal">Вона забирає рутину та операційні задачі.</p>
+            </div>
+          </div>
+          <div class="result section-grid">
+            <h3 class="reveal">Результат:</h3>
+            <ul class="signal-list">
+              <li class="reveal">швидша обробка заявок</li>
+              <li class="reveal">мінімізація ручної роботи</li>
+              <li class="reveal">більше контролю над продажами</li>
+              <li class="reveal">структурована комунікація</li>
+              <li class="reveal">менше операційного навантаження</li>
+              <li class="reveal">масштабування без розширення команди</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="automation-fields">
+        <div class="container">
+          <div class="section-kicker reveal">
+            <span>ЩО МОЖНА АВТОМАТИЗУВАТИ</span>
+          </div>
+          <div class="fields reveal" aria-label="ЩО МОЖНА АВТОМАТИЗУВАТИ">
+            <div class="field-line">
+              <span>Продажі</span>
+              <span>/</span>
+              <span>Комунікація</span>
+              <span>/</span>
+              <span>Маркетинг</span>
+              <span>/</span>
+              <span>Бізнес-процеси</span>
+              <span>/</span>
+              <span>Сайти та CRM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-kicker reveal">
+            <span>ЯК ВІДБУВАЄТЬСЯ РОБОТА</span>
+          </div>
+          <div class="timeline">
+            <article class="timeline__item reveal">
+              <h3>Аудит</h3>
+            </article>
+            <article class="timeline__item reveal">
+              <h3>Проєктування</h3>
+            </article>
+            <article class="timeline__item reveal">
+              <h3>Впровадження</h3>
+            </article>
+            <article class="timeline__item reveal">
+              <h3>Запуск</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="business-result">
+        <div class="container section-grid">
+          <div class="section-kicker reveal">
+            <span>ЩО ОТРИМУЄ БІЗНЕС</span>
+          </div>
+          <ul class="signal-list">
+            <li class="reveal">структура в операційній діяльності</li>
+            <li class="reveal">швидка реакція на клієнтів</li>
+            <li class="reveal">контроль процесів</li>
+            <li class="reveal">економія часу команди</li>
+            <li class="reveal">менше навантаження на керівництво</li>
+            <li class="reveal">система для масштабування</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="container about__grid">
+          <div class="about__text">
+            <div class="section-kicker reveal">
+              <span>ПРО МЕНЕ</span>
+            </div>
+            <h2 class="reveal">Мене звати Світлана.</h2>
+            <p class="reveal">Я створюю системи автоматизації на базі сучасних AI-рішень та цифрових інструментів.</p>
+            <p class="reveal">Мій фокус — побудова логіки процесів, яка дозволяє бізнесу збільшувати прибуток, підвищувати ефективність і масштабуватися без пропорційного росту витрат на персонал.</p>
+          </div>
+          <figure class="about__image reveal">
+            <img src="images/svitlana.jpg" alt="жінка в чорному костюмі на чорному фоні в білому дизайнерському кріслі">
+          </figure>
+        </div>
+      </section>
+
+      <section class="final-cta" id="final">
+        <div class="container cta__inner">
+          <div class="cta__copy reveal">
+            <h2>Стратегічна сесія — це перший крок, аналіз поточної ситуації бізнесу.</h2>
+            <p>Під час стратегічної сесії ми визначаємо точки втрат прибутку, потенціал автоматизації та формуємо архітектуру системи, яка буде працювати під ваш бізнес.</p>
+          </div>
+          <div class="cta__actions reveal">
+            <a class="button button--primary" href="https://t.me/Svitlana_Komissarova">Записатися на стратегічну сесію</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.16,
+      rootMargin: "0px 0px -8% 0px"
+    });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  </script>
+</body>
+</html>
