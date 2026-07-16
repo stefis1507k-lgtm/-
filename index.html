@@ -400,6 +400,13 @@
       line-height: 1.05;
     }
 
+    .timeline__item p {
+      margin-top: var(--space-3);
+      color: var(--text-secondary);
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.62;
+    }
+
     .business-result {
       background: var(--surface);
       padding-top: var(--space-5);
@@ -475,6 +482,55 @@
       color: var(--text-secondary);
       font-size: clamp(17px, 1.55vw, 21px);
       line-height: 1.72;
+    }
+
+    .session-form {
+      display: grid;
+      gap: var(--space-3);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: var(--space-1);
+    }
+
+    .form-field label {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .form-field input {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font: inherit;
+      outline: none;
+      padding: 10px 0;
+      transition: border-color 220ms ease;
+    }
+
+    .form-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .form-field input::placeholder {
+      color: rgba(255,255,255,0.36);
+    }
+
+    .form-note {
+      min-height: 22px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .reveal {
@@ -738,15 +794,19 @@
           <div class="timeline">
             <article class="timeline__item reveal">
               <h3>Аудит</h3>
+              <p>Аналіз поточної ситуації та виявлення точок втрат прибутку.</p>
             </article>
             <article class="timeline__item reveal">
               <h3>Проєктування</h3>
+              <p>Створення схеми автоматизації під конкретні бізнес-процеси.</p>
             </article>
             <article class="timeline__item reveal">
               <h3>Впровадження</h3>
+              <p>Налаштування сервісів, інтеграцій та сценаріїв роботи.</p>
             </article>
             <article class="timeline__item reveal">
               <h3>Запуск</h3>
+              <p>Тестування та переведення системи в робочий режим.</p>
             </article>
           </div>
         </div>
@@ -758,12 +818,12 @@
             <span>ЩО ОТРИМУЄ БІЗНЕС</span>
           </div>
           <ul class="signal-list">
-            <li class="reveal">структура в операційній діяльності</li>
-            <li class="reveal">швидка реакція на клієнтів</li>
-            <li class="reveal">контроль процесів</li>
-            <li class="reveal">економія часу команди</li>
-            <li class="reveal">менше навантаження на керівництво</li>
-            <li class="reveal">система для масштабування</li>
+            <li class="reveal">чітка структура в операційній діяльності;</li>
+            <li class="reveal">моментальна реакція на звернення клієнтів;</li>
+            <li class="reveal">максимальний контроль над процесами;</li>
+            <li class="reveal">економія часу команди;</li>
+            <li class="reveal">зниження навантаження на власника або керівництво;</li>
+            <li class="reveal">готова система для подальшого масштабування.</li>
           </ul>
         </div>
       </section>
@@ -774,7 +834,7 @@
             <div class="section-kicker reveal">
               <span>ПРО МЕНЕ</span>
             </div>
-            <h2 class="reveal">Мене звати Світлана.</h2>
+            <h2 class="reveal">Мене звати Світлана Коміссарова.</h2>
             <p class="reveal">Я створюю системи автоматизації на базі сучасних AI-рішень та цифрових інструментів.</p>
             <p class="reveal">Мій фокус — побудова логіки процесів, яка дозволяє бізнесу збільшувати прибуток, підвищувати ефективність і масштабуватися без пропорційного росту витрат на персонал.</p>
           </div>
@@ -790,9 +850,18 @@
             <h2>Стратегічна сесія — це перший крок, аналіз поточної ситуації бізнесу.</h2>
             <p>Під час стратегічної сесії ми визначаємо точки втрат прибутку, потенціал автоматизації та формуємо архітектуру системи, яка буде працювати під ваш бізнес.</p>
           </div>
-          <div class="cta__actions reveal">
-            <a class="button button--primary" href="https://t.me/Svitlana_Komissarova">Записатися на стратегічну сесію</a>
-          </div>
+          <form class="session-form reveal" id="sessionForm">
+            <div class="form-field">
+              <label for="clientName">Як вас звати</label>
+              <input id="clientName" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="clientContact">Номер телефону або нік в Телеграм</label>
+              <input id="clientContact" name="contact" type="text" autocomplete="tel" required>
+            </div>
+            <button class="button button--primary" type="submit">Записатися на стратегічну сесію</button>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
@@ -814,6 +883,28 @@
     });
 
     revealItems.forEach((item) => revealObserver.observe(item));
+
+    const sessionForm = document.querySelector("#sessionForm");
+    const formNote = document.querySelector("#formNote");
+
+    sessionForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(sessionForm);
+      const name = String(formData.get("name") || "").trim();
+      const contact = String(formData.get("contact") || "").trim();
+      const plainMessage = `Запис на стратегічну сесію\n\nІм'я: ${name}\nКонтакт: ${contact}`;
+      const message = encodeURIComponent(plainMessage);
+
+      try {
+        await navigator.clipboard.writeText(plainMessage);
+        formNote.textContent = "Контакт скопійовано. Telegram відкриється для відправки повідомлення.";
+      } catch (error) {
+        formNote.textContent = "Telegram відкриється для відправки повідомлення.";
+      }
+
+      window.open(`https://t.me/Svitlana_Komissarova?text=${message}`, "_blank", "noopener,noreferrer");
+    });
   </script>
 </body>
 </html>
